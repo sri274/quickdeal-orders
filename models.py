@@ -38,6 +38,19 @@ class StandardDiscount(DiscountPolicy):
         return round(gross * (1 - self.percent / 100), 2)
 
 
+class BulkOrderDiscount(StandardDiscount):
+    def __init__(self, percent=0, min_qty=20, extra=2):
+        super().__init__(percent)
+        self.min_qty = min_qty
+        self.extra = extra
+
+    def net_amount(self, gross, total_qty):
+        total_percent = self.percent
+        if total_qty >= self.min_qty:
+            total_percent += self.extra
+        return round(gross * (1 - total_percent / 100), 2)
+
+
 # ---------- entities ----------
 class Product:
     def __init__(self, code, name, unit_price, stock_qty, category=None, product_id=None):

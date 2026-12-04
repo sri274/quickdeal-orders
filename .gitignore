@@ -1,0 +1,4 @@
+app.log
+quickdeal.db
+__pycache__/
+*.pyc

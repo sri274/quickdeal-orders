@@ -1,0 +1,3 @@
+An index is a sorted lookup structure on a column, so the database can jump straight to matching rows (SEARCH) instead of reading the whole table (SCAN), which speeds up joins, WHERE filters and lookups like orders for one customer.
+The cost is on writes: every INSERT, UPDATE or DELETE on the table must also update the index, so heavy write workloads get slower.
+Indexes also use extra disk space, so I add them only on columns that are queried often, such as the foreign key orders(customer_id).
